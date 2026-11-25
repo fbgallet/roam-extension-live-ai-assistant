@@ -31,6 +31,8 @@
 
 // ==================== MODEL REGISTRY ====================
 
+export const DEFAULT_OPENAI_IMAGE_MODEL = "gpt-image-2.6-flare";
+
 export const MODEL_REGISTRY = {
   // ==================== OpenAI Models ====================
   "gpt-6-astra": {
@@ -1319,8 +1321,33 @@ export function resolveThinkingConfig(identifier, { enabled, effort } = {}) {
  */
 export function getImageGenerationModels() {
   return Object.entries(MODEL_REGISTRY)
-    .filter(([_, m]) => m.capabilities?.imageOutput === true)
+    .filter(
+      ([_, m]) =>
+        m.capabilities?.imageOutput === true &&
+        normalizeImageGenerationModel(m.id) === m.id,
+    )
     .map(([key, m]) => ({ ...m, registryKey: key }));
+}
+
+/**
+ * Resolve saved image model names and migrate IDs retiring on December 1, 2026.
+ * Keep their registry entries intact for historical token pricing.
+ */
+export function normalizeImageGenerationModel(identifier) {
+  if (!identifier) return identifier;
+  const entry = getModelByIdentifier(identifier);
+  const id = entry?.capabilities?.imageOutput ? entry.id : identifier;
+  if (
+    [
+      "gpt-image-1-mini",
+      "gpt-image-1.5",
+      "gpt-image-1.5-2025-12-16",
+      "chatgpt-image-latest",
+    ].includes(id.toLowerCase().trim())
+  ) {
+    return DEFAULT_OPENAI_IMAGE_MODEL;
+  }
+  return id;
 }
 
 /**

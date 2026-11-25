@@ -2,6 +2,7 @@
 
 **Fixed**
 
+- Image generation now uses GPT Image 2.6 Flare when the Google key is missing. Saved defaults and requests using the image models retiring on December 1, 2026 move to Flare, including `gpt-image-1-mini` and `gpt-image-1.5`. Flare has different token rates from mini, so image costs can change.
 - Performance: CSS rules relying on `:has()` on large parts of the page (blocks, main view) could slow down all of Roam; they have been replaced by lighter selectors.
 - Icon colors of the Live AI buttons (left sidebar and topbar) now follow the theme colors, for better compatibility with themes like Live Theme.
 - Inline chat auto mode:

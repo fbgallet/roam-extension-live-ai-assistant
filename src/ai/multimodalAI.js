@@ -19,8 +19,14 @@ import {
 
 import { updateTokenCounter } from "./modelsInfo";
 import { createImageUsageObject } from "./utils/imageTokensCalculator";
-import { hasCapability, getModelByIdentifier } from "./modelRegistry";
+import {
+  hasCapability,
+  getModelByIdentifier,
+  DEFAULT_OPENAI_IMAGE_MODEL,
+  normalizeImageGenerationModel,
+} from "./modelRegistry";
 import { getModelConfig } from "../utils/modelConfigHelpers";
+import { toFile } from "openai";
 
 // Storage for active image generation chat instances (Gemini)
 // Key: conversation parent UID, Value: chat instance
@@ -678,7 +684,7 @@ function parseOpenAIImageParams(prompt) {
   }
 
   // Extract quality: low, medium, high, xhigh, max
-  // (xhigh & max are only supported by GPT Image 2.5 models, see imageGeneration())
+  // (xhigh & max are supported by GPT Image 2.5 and 2.6 models)
   const qualityRegex = /\bquality[:\s]*(low|medium|high|xhigh|max)\b/i;
   const qualityMatch = prompt.match(qualityRegex);
   if (qualityMatch) {
@@ -907,6 +913,7 @@ export async function imageGeneration(
     const modelConfig = getModelConfig();
     model = modelConfig?.defaultImageModel || defaultImageModel;
   }
+  model = normalizeImageGenerationModel(model) || DEFAULT_OPENAI_IMAGE_MODEL;
 
   // Check if selected model requires Google API and fallback if not available
   const requiresGoogle =
@@ -917,14 +924,14 @@ export async function imageGeneration(
     model.includes("imagen-4.0");
 
   if (requiresGoogle && !googleLibrary?.apiKey) {
-    const warningMessage = `Google API key required for ${model}. Falling back to gpt-image-2.6-flare.`;
+    const warningMessage = `Google API key required for ${model}. Falling back to ${DEFAULT_OPENAI_IMAGE_MODEL}.`;
     console.warn(warningMessage);
     AppToaster.show({
       message: warningMessage,
       intent: "warning",
       timeout: 5000,
     });
-    model = "gpt-image-2.6-flare";
+    model = DEFAULT_OPENAI_IMAGE_MODEL;
   }
 
   // Normalize prompt to string if it's an array or object
@@ -1533,7 +1540,10 @@ export async function imageGeneration(
 
       // Fetch images from URLs
       const images = await Promise.all(
-        imageURLs.map(async (url) => await roamAlphaAPI.file.get({ url })),
+        imageURLs.map(async (url) => {
+          const image = await roamAlphaAPI.file.get({ url });
+          return toFile(image, fileNameFromUrl(url), { type: image.type });
+        }),
       );
 
       if (maskIndex !== null) {
@@ -1542,9 +1552,6 @@ export async function imageGeneration(
       } else {
         options.image = images;
       }
-
-      // Add input_fidelity for editing
-      if (model === "gpt-image-1.5") options.input_fidelity = "high";
     }
 
     console.log("OpenAI Images API options :>> ", options);

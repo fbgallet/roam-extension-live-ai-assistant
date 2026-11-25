@@ -9,6 +9,7 @@ import {
   hasThinkingDefault,
   isThinkingOnly,
   getCustomModelThinking,
+  normalizeImageGenerationModel,
 } from "../ai/modelRegistry";
 import {
   getNewModelIds,
@@ -66,7 +67,11 @@ export function getModelConfig() {
     };
   }
 
-  return config;
+  if (!config.defaultImageModel) return config;
+  return {
+    ...config,
+    defaultImageModel: normalizeImageGenerationModel(config.defaultImageModel),
+  };
 }
 
 /**
@@ -76,7 +81,13 @@ export function getModelConfig() {
 export async function saveModelConfig(config) {
   // Preserve version from config, default to 2 if not present
   const version = config.version || 2;
-  await extensionStorage.set("modelConfig", { ...config, version });
+  const updatedConfig = { ...config, version };
+  if (updatedConfig.defaultImageModel) {
+    updatedConfig.defaultImageModel = normalizeImageGenerationModel(
+      updatedConfig.defaultImageModel,
+    );
+  }
+  await extensionStorage.set("modelConfig", updatedConfig);
 }
 
 /**
@@ -107,7 +118,16 @@ function parseCustomModels(commaSeparated) {
  * V2: Added new provider categories and providerEndpoints
  */
 export async function migrateModelConfig() {
-  const existing = extensionStorage.get("modelConfig");
+  let existing = extensionStorage.get("modelConfig");
+  if (existing?.defaultImageModel) {
+    const defaultImageModel = normalizeImageGenerationModel(
+      existing.defaultImageModel,
+    );
+    if (defaultImageModel !== existing.defaultImageModel) {
+      existing = { ...existing, defaultImageModel };
+      await extensionStorage.set("modelConfig", existing);
+    }
+  }
 
   // Already on V2
   if (existing && existing.version === 2) {

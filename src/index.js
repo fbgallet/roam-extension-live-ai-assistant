@@ -39,6 +39,7 @@ import {
   registerCustomModelThinking,
   getModelByIdentifier,
   getDefaultModelCandidates,
+  normalizeImageGenerationModel,
 } from "./ai/modelRegistry";
 import {
   migrateModelConfig,
@@ -1789,6 +1790,11 @@ export default {
         "gemini-3.1-flash-image-preview",
       );
     defaultImageModel = extensionAPI.settings.get("defaultImageModel");
+    const migratedImageModel = normalizeImageGenerationModel(defaultImageModel);
+    if (migratedImageModel !== defaultImageModel) {
+      defaultImageModel = migratedImageModel;
+      await extensionAPI.settings.set("defaultImageModel", defaultImageModel);
+    }
     // Removed: webModel is now automatically determined based on default model and configuration
     // if (extensionAPI.settings.get("webContext") === null)
     //   await extensionAPI.settings.set("webContext", "medium");
