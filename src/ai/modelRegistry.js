@@ -27,6 +27,12 @@
  *     provider. Use it for models that are cheap AND capable enough to be a good
  *     all-purpose default. At most one per provider is expected; if several are
  *     flagged, the cheapest flagged one wins.
+ * - replaces: IDs of older models, REMOVED from this registry, that this model takes
+ *     over. Settings still pointing to them are moved to this model at load (see
+ *     migrateReplacedModels()), and any other use of an old ID or name (SmartBlocks,
+ *     API calls...) resolves to this model. The ID is enough: display names are
+ *     matched too ("Claude Sonnet 5.5" = "claude-sonnet-5-5"). Ignored while the old
+ *     model is still in the registry, or declared by the user as a custom model.
  */
 
 // ==================== MODEL REGISTRY ====================
@@ -51,6 +57,7 @@ export const MODEL_REGISTRY = {
     visibleByDefault: true,
     thinkingDefault: true,
     aliases: ["GPT 6.3 Astra", "GPT Astra"],
+    replaces: ["gpt-6-astra"],
   },
   "gpt-6.2-sol": {
     id: "gpt-6.2-sol",
@@ -68,6 +75,11 @@ export const MODEL_REGISTRY = {
     visibleByDefault: true,
     thinkingDefault: true,
     aliases: ["GPT 6.2 Sol", "GPT Sol", "gpt-sol-latest"],
+    replaces: [
+      "gpt-6.1-sol",
+      "gpt-6-sol",
+      "gpt-5.6-sol",
+    ],
   },
   "gpt-6.1-terra": {
     id: "gpt-6.1-terra",
@@ -85,6 +97,7 @@ export const MODEL_REGISTRY = {
     visibleByDefault: true,
     thinkingDefault: true,
     aliases: ["GPT 6.1 Terra", "GPT Terra", "gpt-terra-latest"],
+    replaces: ["gpt-5.6-terra"],
   },
   "gpt-6-luna": {
     id: "gpt-6-luna",
@@ -103,6 +116,7 @@ export const MODEL_REGISTRY = {
     thinkingDefault: true,
     preferredDefault: true,
     aliases: ["GPT 6 Luna", "GPT Luna", "gpt-luna-latest"],
+    replaces: ["gpt-5.6-luna"],
   },
 
   "gpt-5-nano": {
@@ -192,12 +206,20 @@ export const MODEL_REGISTRY = {
     },
     modelType: "image-generation",
     visibleByDefault: true,
-    aliases: [],
+    aliases: ["gpt-image-flare"],
+    replaces: [
+      "gpt-image-2.5-flare",
+      "gpt-image-2",
+      "gpt-image-1.5",
+      "gpt-image-1-mini",
+      "gpt-image-1",
+      "chatgpt-image-latest",
+    ],
   },
 
-  "gpt-image-2.5-sunburst": {
-    id: "gpt-image-2.5-sunburst",
-    name: "GPT Image 2.5 Sunburst",
+  "gpt-image-2.6-sunburst": {
+    id: "gpt-image-2.6-sunburst",
+    name: "GPT Image 2.6 Sunburst",
     provider: "OpenAI",
     pricing: { input: 5, inputImage: 8, output: 30 },
     capabilities: {
@@ -208,66 +230,7 @@ export const MODEL_REGISTRY = {
     modelType: "image-generation",
     visibleByDefault: true,
     aliases: ["gpt-image-sunburst", "gpt-image-latest"],
-  },
-
-  "gpt-image-2.5-flare": {
-    id: "gpt-image-2.5-flare",
-    name: "GPT Image 2.5 Flare",
-    provider: "OpenAI",
-    pricing: { input: 5, inputImage: 8, output: 30 },
-    capabilities: {
-      imageInput: true,
-      imageOutput: true,
-      editImage: true,
-    },
-    modelType: "image-generation",
-    visibleByDefault: true,
-    aliases: ["gpt-image-flare"],
-  },
-
-  "gpt-image-2": {
-    id: "gpt-image-2",
-    name: "GPT Image 2",
-    provider: "OpenAI",
-    pricing: { input: 5, inputImage: 8, output: 30 },
-    capabilities: {
-      imageInput: true,
-      imageOutput: true,
-      editImage: true,
-    },
-    modelType: "image-generation",
-    visibleByDefault: false,
-    aliases: [],
-  },
-
-  "gpt-image-1.5": {
-    id: "gpt-image-1.5",
-    name: "GPT Image 1.5",
-    provider: "OpenAI",
-    pricing: { input: 5, inputImage: 8, output: 32 },
-    capabilities: {
-      imageInput: true,
-      imageOutput: true,
-      editImage: true,
-    },
-    modelType: "image-generation",
-    visibleByDefault: false,
-    aliases: [],
-  },
-
-  "gpt-image-1-mini": {
-    id: "gpt-image-1-mini",
-    name: "GPT Image 1 mini",
-    provider: "OpenAI",
-    pricing: { input: 2, inputImage: 2.5, output: 8 },
-    capabilities: {
-      imageInput: true,
-      imageOutput: true,
-      // editImage: true,
-    },
-    modelType: "image-generation",
-    visibleByDefault: false,
-    aliases: [],
+    replaces: ["gpt-image-2.5-sunburst"],
   },
 
   // ==================== Anthropic Models ====================
@@ -288,6 +251,7 @@ export const MODEL_REGISTRY = {
     thinkingOnly: true,
     visibleByDefault: true,
     aliases: ["claude-fable", "claude fable", "fable-latest"],
+    replaces: ["claude-fable-5-1", "claude-fable-5"],
   },
 
   "claude-opus-5-6": {
@@ -311,6 +275,13 @@ export const MODEL_REGISTRY = {
       "claude opus",
       "claude opus 5.6",
       "opus-latest",
+    ],
+    replaces: [
+      "claude-opus-5-5",
+      "claude-opus-5",
+      "claude-opus-4-8",
+      "claude-opus-4-7",
+      "claude-opus-4-5",
     ],
   },
 
@@ -357,6 +328,12 @@ export const MODEL_REGISTRY = {
       "claude sonnet 5.6",
       "sonnet-latest",
     ],
+    replaces: [
+      "claude-sonnet-5-5",
+      "claude-sonnet-5",
+      "claude-sonnet-4-6",
+      "claude-sonnet-4-5",
+    ],
   },
 
   "claude-haiku-5-5": {
@@ -380,6 +357,7 @@ export const MODEL_REGISTRY = {
       "claude haiku 5.5",
       "haiku-latest",
     ],
+    replaces: ["claude-haiku-4-5"],
   },
 
   // ==================== Google Models ====================
@@ -579,6 +557,7 @@ export const MODEL_REGISTRY = {
     thinkingDefault: false,
     visibleByDefault: true,
     aliases: ["deepseek v4 flash", "deepseek-v4", "deepseek-flash-latest"],
+    replaces: ["deepseek-v4-flash"],
   },
 
   // ==================== Grok Models ====================
@@ -599,6 +578,7 @@ export const MODEL_REGISTRY = {
     thinkingOnly: true,
     visibleByDefault: true,
     aliases: ["grok-4-7", "grok-4.7", "grok-4", "grok-latest"],
+    replaces: ["grok-4.5"],
   },
 
   "grok-4.3": {
@@ -704,9 +684,11 @@ export function registerCustomModelThinking(
     for (const k of Object.keys(CUSTOM_MODEL_THINKING)) {
       delete CUSTOM_MODEL_THINKING[k];
     }
+    customModelIds.clear();
   }
   for (const m of models) {
     if (!m?.id) continue;
+    customModelIds.add(m.id.toLowerCase().trim());
     const isThinking = m.capabilities?.thinking === true || !!m.thinkingScheme;
     if (isThinking) {
       CUSTOM_MODEL_THINKING[m.id] = {
@@ -744,12 +726,49 @@ export function getCustomModelThinking(identifier) {
 
 // ==================== HELPER FUNCTIONS ====================
 
+// Ids of the user's custom models, filled by registerCustomModelThinking()
+const customModelIds = new Set();
+
+// Comparable form of a model id or display name: case, punctuation, snapshot date
+// and "-preview" are ignored ("Claude Haiku 4.5" = "claude-haiku-4-5-20251001").
+const toModelSlug = (str) =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-(\d{8}|\d{4}-\d{2}-\d{2})$/, "")
+    .replace(/-preview$/, "");
+
 /**
- * Get model entry by any identifier (ID, name, or alias)
+ * Get the model that takes over a model removed from the registry (see `replaces`)
+ * @param {string} identifier - Old model ID or name
+ * @returns {Object|null} Entry of the new model, null if the old one still exists,
+ *   is a custom model of the user, or has no declared replacement
+ */
+export function getReplacementEntry(identifier) {
+  if (!identifier || customModelIds.has(identifier.toLowerCase().trim()))
+    return null;
+  if (findModelEntry(identifier)) return null;
+  const slug = toModelSlug(identifier);
+  return (
+    Object.values(MODEL_REGISTRY).find((m) =>
+      m.replaces?.some((id) => toModelSlug(id) === slug),
+    ) || null
+  );
+}
+
+/**
+ * Get model entry by any identifier (ID, name, or alias). Identifiers of removed
+ * models resolve to the model replacing them.
  * @param {string} identifier - Model ID, name, or alias
  * @returns {Object|null} Model entry or null
  */
 export function getModelByIdentifier(identifier) {
+  return findModelEntry(identifier) || getReplacementEntry(identifier);
+}
+
+// Same lookup, limited to the models present in the registry
+function findModelEntry(identifier) {
   if (!identifier) return null;
   const normalized = identifier.toLowerCase().trim();
 
@@ -888,7 +907,9 @@ export function getContextLength(identifier) {
  * @returns {Object|null} Pricing object
  */
 export function getPricing(identifier) {
-  const model = getModelByIdentifier(identifier);
+  // No replacement here: past usage of a removed model must not be priced at the
+  // rates of the new one.
+  const model = findModelEntry(identifier);
   return model?.pricing || null;
 }
 
@@ -1287,33 +1308,17 @@ export function resolveThinkingConfig(identifier, { enabled, effort } = {}) {
  */
 export function getImageGenerationModels() {
   return Object.entries(MODEL_REGISTRY)
-    .filter(
-      ([_, m]) =>
-        m.capabilities?.imageOutput === true &&
-        normalizeImageGenerationModel(m.id) === m.id,
-    )
+    .filter(([_, m]) => m.capabilities?.imageOutput === true)
     .map(([key, m]) => ({ ...m, registryKey: key }));
 }
 
 /**
- * Resolve saved image model names and migrate IDs retiring on December 1, 2026.
- * Keep their registry entries intact for historical token pricing.
+ * API id of an image generation model, from any identifier (id, name, alias, or
+ * removed model having a replacement). Unknown identifiers are returned as is.
  */
 export function normalizeImageGenerationModel(identifier) {
-  if (!identifier) return identifier;
   const entry = getModelByIdentifier(identifier);
-  const id = entry?.capabilities?.imageOutput ? entry.id : identifier;
-  if (
-    [
-      "gpt-image-1-mini",
-      "gpt-image-1.5",
-      "gpt-image-1.5-2025-12-16",
-      "chatgpt-image-latest",
-    ].includes(id.toLowerCase().trim())
-  ) {
-    return DEFAULT_OPENAI_IMAGE_MODEL;
-  }
-  return id;
+  return entry?.capabilities?.imageOutput ? entry.id : identifier;
 }
 
 /**

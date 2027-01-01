@@ -9,7 +9,8 @@ import {
   hasThinkingDefault,
   isThinkingOnly,
   getCustomModelThinking,
-  normalizeImageGenerationModel,
+  getReplacementEntry,
+  registerCustomModelThinking,
 } from "../ai/modelRegistry";
 import {
   getNewModelIds,
@@ -67,11 +68,7 @@ export function getModelConfig() {
     };
   }
 
-  if (!config.defaultImageModel) return config;
-  return {
-    ...config,
-    defaultImageModel: normalizeImageGenerationModel(config.defaultImageModel),
-  };
+  return config;
 }
 
 /**
@@ -81,13 +78,7 @@ export function getModelConfig() {
 export async function saveModelConfig(config) {
   // Preserve version from config, default to 2 if not present
   const version = config.version || 2;
-  const updatedConfig = { ...config, version };
-  if (updatedConfig.defaultImageModel) {
-    updatedConfig.defaultImageModel = normalizeImageGenerationModel(
-      updatedConfig.defaultImageModel,
-    );
-  }
-  await extensionStorage.set("modelConfig", updatedConfig);
+  await extensionStorage.set("modelConfig", { ...config, version });
 }
 
 /**
@@ -118,16 +109,7 @@ function parseCustomModels(commaSeparated) {
  * V2: Added new provider categories and providerEndpoints
  */
 export async function migrateModelConfig() {
-  let existing = extensionStorage.get("modelConfig");
-  if (existing?.defaultImageModel) {
-    const defaultImageModel = normalizeImageGenerationModel(
-      existing.defaultImageModel,
-    );
-    if (defaultImageModel !== existing.defaultImageModel) {
-      existing = { ...existing, defaultImageModel };
-      await extensionStorage.set("modelConfig", existing);
-    }
-  }
+  const existing = extensionStorage.get("modelConfig");
 
   // Already on V2
   if (existing && existing.version === 2) {
@@ -763,6 +745,102 @@ export async function applyModelMigrations(migrations) {
 
   await saveModelConfig(updatedConfig);
   console.log("[Model Config] Applied migrations:", migrations);
+}
+
+/**
+ * Move every saved setting pointing to a model removed from the registry to the
+ * model declaring it in its `replaces` property. Runs at each load, once remote
+ * models are known; writes only what changed.
+ * Hidden models are left alone: hiding an old model says nothing about the new one.
+ * @returns {Promise<{defaultModel?: string, defaultImageModel?: string}>} Changed defaults
+ */
+export async function migrateReplacedModels() {
+  const config = getModelConfig();
+  registerCustomModelThinking(Object.values(config.customModels || {}).flat(), {
+    replace: true,
+  });
+  // Models are stored by display name, except where noted
+  const toName = (model) =>
+    (typeof model === "string" && getReplacementEntry(model)?.name) || model;
+  const toNames = (models) =>
+    Array.isArray(models) ? [...new Set(models.map(toName))] : models;
+  const changed = {};
+
+  const defaultModel = extensionStorage.get("defaultModel");
+  if (toName(defaultModel) !== defaultModel) {
+    changed.defaultModel = toName(defaultModel);
+    await extensionStorage.set("defaultModel", changed.defaultModel);
+  }
+
+  // This setting stores the API id
+  const imageEntry = getReplacementEntry(
+    extensionStorage.get("defaultImageModel"),
+  );
+  if (imageEntry) {
+    changed.defaultImageModel = imageEntry.id;
+    await extensionStorage.set("defaultImageModel", imageEntry.id);
+  }
+
+  const newConfig = { ...config };
+  for (const key of ["defaultModel", "defaultImageModel", "defaultWebSearchModel"]) {
+    if (config[key]) newConfig[key] = toName(config[key]);
+  }
+  if (config.favoriteModels) {
+    newConfig.favoriteModels = toNames(config.favoriteModels);
+  }
+  if (config.modelOrder) {
+    newConfig.modelOrder = Object.fromEntries(
+      Object.entries(config.modelOrder).map(([provider, order]) => [
+        provider,
+        toNames(order),
+      ]),
+    );
+  }
+  if (config.modelOptions) {
+    // Keyed by API id; options already set on the new model win
+    newConfig.modelOptions = { ...config.modelOptions };
+    for (const [key, options] of Object.entries(config.modelOptions)) {
+      const entry = getReplacementEntry(key);
+      if (!entry) continue;
+      delete newConfig.modelOptions[key];
+      if (!newConfig.modelOptions[entry.id])
+        newConfig.modelOptions[entry.id] = options;
+    }
+  }
+  if (JSON.stringify(newConfig) !== JSON.stringify(config)) {
+    await saveModelConfig(newConfig);
+  }
+
+  const storedCouncil = extensionStorage.get("councilConfig");
+  if (storedCouncil) {
+    try {
+      const council = JSON.parse(storedCouncil);
+      // No deduplication: the same model may take part several times
+      for (const key of ["generatorModel", "synthesizerModel"]) {
+        if (council[key]) council[key] = toName(council[key]);
+      }
+      for (const key of ["evaluatorModels", "competitorModels"]) {
+        if (council[key]) council[key] = council[key].map(toName);
+      }
+      if (council.debateParticipants) {
+        council.debateParticipants = council.debateParticipants.map((p) => ({
+          ...p,
+          modelId: toName(p.modelId),
+        }));
+      }
+      const migrated = JSON.stringify(council);
+      if (migrated !== storedCouncil) {
+        await extensionStorage.set("councilConfig", migrated);
+      }
+    } catch (error) {
+      console.warn("[Model Config] Could not migrate council models:", error);
+    }
+  }
+
+  if (Object.keys(changed).length) {
+    console.log("[Model Config] Default models replaced:", changed);
+  }
+  return changed;
 }
 
 /**

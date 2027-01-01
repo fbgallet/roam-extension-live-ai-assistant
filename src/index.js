@@ -39,10 +39,10 @@ import {
   registerCustomModelThinking,
   getModelByIdentifier,
   getDefaultModelCandidates,
-  normalizeImageGenerationModel,
 } from "./ai/modelRegistry";
 import {
   migrateModelConfig,
+  migrateReplacedModels,
   getModelConfig,
   saveModelConfig,
   checkModelUpdates,
@@ -365,6 +365,10 @@ export function updateAvailableModels() {
         if (low.includes("openrouter")) provider = "OpenRouter";
         else if (low.includes("groq")) provider = "Groq";
         else if (low.includes("ollama")) provider = "Ollama";
+        else if (low.includes("claude")) provider = "Anthropic";
+        else if (low.includes("gemini")) provider = "Google";
+        else if (low.includes("deepseek")) provider = "DeepSeek";
+        else if (low.includes("grok")) provider = "Grok";
         else provider = "OpenAI";
       }
 
@@ -1790,11 +1794,6 @@ export default {
         "gemini-3.1-flash-image-preview",
       );
     defaultImageModel = extensionAPI.settings.get("defaultImageModel");
-    const migratedImageModel = normalizeImageGenerationModel(defaultImageModel);
-    if (migratedImageModel !== defaultImageModel) {
-      defaultImageModel = migratedImageModel;
-      await extensionAPI.settings.set("defaultImageModel", defaultImageModel);
-    }
     // Removed: webModel is now automatically determined based on default model and configuration
     // if (extensionAPI.settings.get("webContext") === null)
     //   await extensionAPI.settings.set("webContext", "medium");
@@ -1891,6 +1890,13 @@ export default {
 
     // Load remote model updates from GitHub
     await loadRemoteModelUpdates();
+
+    // Move settings from removed models to their replacement (`replaces`)
+    const replacedDefaults = await migrateReplacedModels();
+    if (replacedDefaults.defaultImageModel)
+      defaultImageModel = replacedDefaults.defaultImageModel;
+    if (replacedDefaults.defaultModel)
+      setDefaultModel(replacedDefaults.defaultModel);
 
     updateAvailableModels();
     // console.log("availableModels :>> ", availableModels);

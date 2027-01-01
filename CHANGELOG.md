@@ -1,8 +1,14 @@
 ### v.39 (November, 2026)
 
+**Updates**
+
+- New image generation models: **GPT Image 2.6** Flare & Sunburst. They replace GPT Image 2.5, 2, 1.5 and 1 mini (the older ones are being shut down by OpenAI). Price per token is the same as 2.5, but 2.6 uses more tokens in low and medium quality, so these images cost more. GPT Image 2.6 Flare is now used when the Google API key is missing.
+- When a model is removed because a newer version replaces it, your settings (default models, favorites, order, LLM Council) now move automatically to the new version, e.g. from Claude Sonnet 5.5 to 5.6. Old model names in SmartBlocks also keep working.
+
 **Fixed**
 
-- Image generation now uses GPT Image 2.6 Flare when the Google key is missing. Saved defaults and requests using the image models retiring on December 1, 2026 move to Flare, including `gpt-image-1-mini` and `gpt-image-1.5`. Flare has different token rates from mini, so image costs can change.
+- When the default model was no longer available, Live AI could switch to an OpenAI model instead of the recommended model of the same provider.
+- Image editing with OpenAI models: source images and masks are now correctly sent.
 - Performance: CSS rules relying on `:has()` on large parts of the page (blocks, main view) could slow down all of Roam; they have been replaced by lighter selectors.
 - Icon colors of the Live AI buttons (left sidebar and topbar) now follow the theme colors, for better compatibility with themes like Live Theme.
 - Inline chat auto mode:

@@ -12,7 +12,6 @@ import {
   getModelByIdentifier,
   getContextLength,
   getPricing,
-  getImageGenerationModels,
 } from "./modelRegistry";
 
 // ==================== AVAILABLE MODELS ====================
@@ -34,7 +33,9 @@ export const getAvailableModels = (provider) => {
 // ==================== CAPABILITY ARRAYS ====================
 // Derived from MODEL_REGISTRY capabilities
 
-export const imageGenerationModels = getImageGenerationModels().map((m) => m.id);
+export const imageGenerationModels = Object.entries(MODEL_REGISTRY)
+  .filter(([_, m]) => m.capabilities?.imageOutput === true)
+  .map(([_, m]) => m.id);
 
 export const webSearchModels = Object.entries(MODEL_REGISTRY)
   .filter(([_, m]) => m.capabilities?.webSearch === true)
