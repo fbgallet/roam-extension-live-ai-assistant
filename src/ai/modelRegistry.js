@@ -33,13 +33,13 @@
 
 export const MODEL_REGISTRY = {
   // ==================== OpenAI Models ====================
-  "gpt-6-astra": {
-    id: "gpt-6-astra",
-    name: "GPT 6 Astra",
+  "gpt-6.3-astra": {
+    id: "gpt-6.3-astra",
+    name: "GPT 6.3 Astra",
     provider: "OpenAI",
     contextLength: 1050000,
     maxOutput: 128000,
-    pricing: { input: 10, output: 50 },
+    pricing: { input: 8, output: 40 },
     capabilities: {
       thinking: true,
       imageInput: true,
@@ -48,11 +48,11 @@ export const MODEL_REGISTRY = {
     },
     visibleByDefault: true,
     thinkingDefault: true,
-    aliases: ["GPT 6", "GPT Astra"],
+    aliases: ["GPT 6.3 Astra", "GPT Astra"],
   },
-  "gpt-6.1-sol": {
-    id: "gpt-6.1-sol",
-    name: "GPT 6.1 Sol",
+  "gpt-6.2-sol": {
+    id: "gpt-6.2-sol",
+    name: "GPT 6.2 Sol",
     provider: "OpenAI",
     contextLength: 1050000,
     maxOutput: 128000,
@@ -65,7 +65,24 @@ export const MODEL_REGISTRY = {
     },
     visibleByDefault: true,
     thinkingDefault: true,
-    aliases: ["GPT 6.1 Sol", "GPT Sol", "gpt-sol-latest"],
+    aliases: ["GPT 6.2 Sol", "GPT Sol", "gpt-sol-latest"],
+  },
+  "gpt-6.1-terra": {
+    id: "gpt-6.1-terra",
+    name: "GPT 6.1 Terra",
+    provider: "OpenAI",
+    contextLength: 1050000,
+    maxOutput: 128000,
+    pricing: { input: 1, output: 5 },
+    capabilities: {
+      thinking: true,
+      imageInput: true,
+      webSearch: true,
+      fileInput: true,
+    },
+    visibleByDefault: true,
+    thinkingDefault: true,
+    aliases: ["GPT 6.1 Terra", "GPT Terra", "gpt-terra-latest"],
   },
   "gpt-6-luna": {
     id: "gpt-6-luna",
@@ -84,58 +101,6 @@ export const MODEL_REGISTRY = {
     thinkingDefault: true,
     preferredDefault: true,
     aliases: ["GPT 6 Luna", "GPT Luna", "gpt-luna-latest"],
-  },
-
-  "gpt-5.6-sol": {
-    id: "gpt-5.6-sol",
-    name: "GPT 5.6 Sol",
-    provider: "OpenAI",
-    contextLength: 1050000,
-    maxOutput: 128000,
-    pricing: { input: 4, output: 20 },
-    capabilities: {
-      thinking: true,
-      imageInput: true,
-      webSearch: true,
-      fileInput: true,
-    },
-    visibleByDefault: false,
-    thinkingDefault: true,
-    aliases: ["GPT 5.6 Sol", "gpt-5-6-sol"],
-  },
-  "gpt-5.6-terra": {
-    id: "gpt-5.6-terra",
-    name: "GPT 5.6 Terra",
-    provider: "OpenAI",
-    contextLength: 1050000,
-    maxOutput: 128000,
-    pricing: { input: 2, output: 12 },
-    capabilities: {
-      thinking: true,
-      imageInput: true,
-      webSearch: true,
-      fileInput: true,
-    },
-    visibleByDefault: false,
-    thinkingDefault: true,
-    aliases: ["GPT 5.6 Terra", "gpt-5-6-terra", "gpt-terra-latest"],
-  },
-  "gpt-5.6-luna": {
-    id: "gpt-5.6-luna",
-    name: "GPT 5.6 Luna",
-    provider: "OpenAI",
-    contextLength: 1050000,
-    maxOutput: 128000,
-    pricing: { input: 0.2, output: 1.2 },
-    capabilities: {
-      thinking: true,
-      imageInput: true,
-      webSearch: true,
-      fileInput: true,
-    },
-    visibleByDefault: false,
-    thinkingDefault: true,
-    aliases: ["GPT 5.6 Luna", "gpt-5-6-luna"],
   },
 
   "gpt-5-nano": {
@@ -308,9 +273,9 @@ export const MODEL_REGISTRY = {
     aliases: ["claude-fable", "claude fable", "fable-latest"],
   },
 
-  "claude-opus-5-5": {
-    id: "claude-opus-5-5",
-    name: "Claude Opus 5.5",
+  "claude-opus-5-6": {
+    id: "claude-opus-5-6",
+    name: "Claude Opus 5.6",
     provider: "Anthropic",
     contextLength: 1000000,
     maxOutput: 128000,
@@ -325,9 +290,9 @@ export const MODEL_REGISTRY = {
     thinkingOnly: true,
     visibleByDefault: true,
     aliases: [
-      "claude-5-5-opus",
+      "claude-5-6-opus",
       "claude opus",
-      "claude opus 5.5",
+      "claude opus 5.6",
       "opus-latest",
     ],
   },
@@ -350,9 +315,9 @@ export const MODEL_REGISTRY = {
     aliases: ["claude-4.6-opus", "claude opus 4.6"],
   },
 
-  "claude-sonnet-5-5": {
-    id: "claude-sonnet-5-5",
-    name: "Claude Sonnet 5.5",
+  "claude-sonnet-5-6": {
+    id: "claude-sonnet-5-6",
+    name: "Claude Sonnet 5.6",
     provider: "Anthropic",
     contextLength: 1000000,
     maxOutput: 128000,
@@ -367,10 +332,10 @@ export const MODEL_REGISTRY = {
     visibleByDefault: true,
     aliases: [
       "claude-sonnet",
-      "claude-5-5-sonnet",
-      "sonnet-5-5",
+      "claude-5-6-sonnet",
+      "sonnet-5-6",
       "claude sonnet",
-      "claude sonnet 5.5",
+      "claude sonnet 5.6",
       "sonnet-latest",
     ],
   },
@@ -400,9 +365,9 @@ export const MODEL_REGISTRY = {
   },
 
   // ==================== Google Models ====================
-  "gemini-4-argon": {
-    id: "gemini-4-argon",
-    name: "Gemini 4 Argon",
+  "gemini-4-carbon": {
+    id: "gemini-4-carbon",
+    name: "Gemini 4 Carbon",
     provider: "Google",
     contextLength: 1048576,
     maxOutput: 65536,
@@ -418,15 +383,15 @@ export const MODEL_REGISTRY = {
     thinkingDefault: true,
     thinkingOnly: true,
     visibleByDefault: true,
-    aliases: ["gemini-4", "gemini-4-latest"],
+    aliases: ["gemini-4-carbon", "gemini-carbon"],
   },
-  "gemini-3.1-pro-preview": {
-    id: "gemini-3.1-pro-preview",
-    name: "Gemini 3.1 Pro",
+  "gemini-4-neon": {
+    id: "gemini-4-neon",
+    name: "Gemini 4 Neon",
     provider: "Google",
     contextLength: 1048576,
     maxOutput: 65536,
-    pricing: { input: 2, output: 12 },
+    pricing: { input: 3, output: 15 },
     capabilities: {
       thinking: true,
       imageInput: true,
@@ -437,17 +402,16 @@ export const MODEL_REGISTRY = {
     },
     thinkingDefault: true,
     thinkingOnly: true,
-    visibleByDefault: false,
-    aliases: ["gemini-3.1-pro", "gemini-pro-latest"],
+    visibleByDefault: true,
+    aliases: ["gemini-4-neon", "gemini-neon"],
   },
-
-  "gemini-3.8-flash": {
-    id: "gemini-3.8-flash",
-    name: "Gemini 3.8 Flash",
+  "gemini-helium": {
+    id: "gemini-helium",
+    name: "Gemini Helium",
     provider: "Google",
     contextLength: 1048576,
     maxOutput: 65536,
-    pricing: { input: 0.75, output: 3.75 },
+    pricing: { input: 1.5, output: 7.5 },
     capabilities: {
       thinking: true,
       imageInput: true,
@@ -456,12 +420,11 @@ export const MODEL_REGISTRY = {
       videoInput: true,
       audioInput: true,
     },
+    thinkingDefault: true,
     thinkingOnly: true,
     visibleByDefault: true,
-    preferredDefault: true,
-    aliases: ["gemini-3-8-flash", "gemini-flash-latest"],
+    aliases: ["gemini-helium", "gemini-4-helium"],
   },
-
   "gemini-3.5-flash-lite": {
     id: "gemini-3.5-flash-lite",
     name: "Gemini 3.5 Flash Lite",
@@ -582,12 +545,12 @@ export const MODEL_REGISTRY = {
   },
 
   "deepseek-v4-flash": {
-    id: "deepseek-v4-flash",
-    name: "DeepSeek-V4 Flash",
+    id: "deepseek-flash",
+    name: "DeepSeek-V4 Flash 1214",
     provider: "DeepSeek",
     contextLength: 1000000,
     maxOutput: 384000,
-    pricing: { input: 0.44, output: 1.32 }, // on Peak hours, 50% Off Peak
+    pricing: { input: 0.3, output: 1.2 }, // on Peak hours, 50% Off Peak
     capabilities: {
       thinking: true,
       imageInput: false,
