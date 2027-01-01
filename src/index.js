@@ -39,6 +39,7 @@ import {
   registerCustomModelThinking,
   getModelByIdentifier,
   getDefaultModelCandidates,
+  normalizeImageGenerationModel,
 } from "./ai/modelRegistry";
 import {
   migrateModelConfig,
@@ -920,7 +921,7 @@ function getPanelConfig() {
         id: "defaultImageModel",
         name: "Default image generation model",
         description:
-          "Choose the default model for image generation. Falls back to gpt-image-1-mini if Google API key is missing:",
+          "Choose the default model for image generation. Falls back to gpt-image-2.6-flare if Google API key is missing:",
         action: {
           type: "select",
           items: imageGenerationModels,
@@ -1789,6 +1790,11 @@ export default {
         "gemini-3.1-flash-image-preview",
       );
     defaultImageModel = extensionAPI.settings.get("defaultImageModel");
+    const migratedImageModel = normalizeImageGenerationModel(defaultImageModel);
+    if (migratedImageModel !== defaultImageModel) {
+      defaultImageModel = migratedImageModel;
+      await extensionAPI.settings.set("defaultImageModel", defaultImageModel);
+    }
     // Removed: webModel is now automatically determined based on default model and configuration
     // if (extensionAPI.settings.get("webContext") === null)
     //   await extensionAPI.settings.set("webContext", "medium");

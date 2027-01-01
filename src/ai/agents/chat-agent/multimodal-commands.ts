@@ -34,6 +34,7 @@ import {
 import {
   getDefaultWebSearchModel,
   getModelByIdentifier,
+  normalizeImageGenerationModel,
 } from "../../modelRegistry";
 import {
   isModelVisible,
@@ -101,8 +102,9 @@ export async function handleImageGenerationCommand(
   const configDefaultImageModel =
     modelConfig?.defaultImageModel || defaultImageModel;
 
-  let imageModel = imageGenerationModels.includes(modelId)
-    ? modelId
+  const requestedImageModel = normalizeImageGenerationModel(modelId);
+  let imageModel = imageGenerationModels.includes(requestedImageModel)
+    ? requestedImageModel
     : configDefaultImageModel;
 
   // Resolve display names (e.g., "Nano Banana Pro") to API model IDs
