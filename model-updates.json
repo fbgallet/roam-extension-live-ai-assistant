@@ -51,6 +51,24 @@
       "thinkingDefault": true,
       "aliases": ["GPT 6.1 Terra", "GPT Terra", "gpt-terra-latest"]
     },
+    "claude-fable-5-2": {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "contextLength": 1000000,
+      "maxOutput": 128000,
+      "pricing": { "input": 8, "output": 40 },
+      "capabilities": {
+        "thinking": true,
+        "imageInput": true,
+        "webSearch": true,
+        "fileInput": true
+      },
+      "thinkingDefault": true,
+      "thinkingOnly": true,
+      "visibleByDefault": true,
+      "aliases": ["claude-fable", "claude fable", "fable-latest"]
+    },
     "claude-opus-5-6": {
       "id": "claude-opus-5-6",
       "name": "Claude Opus 5.6",

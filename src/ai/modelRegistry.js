@@ -254,13 +254,13 @@ export const MODEL_REGISTRY = {
   },
 
   // ==================== Anthropic Models ====================
-  "claude-fable-5-1": {
-    id: "claude-fable-5-1",
-    name: "Claude Fable 5.1",
+  "claude-fable-5-2": {
+    id: "claude-fable-5-2",
+    name: "Claude Fable 5.2",
     provider: "Anthropic",
     contextLength: 1000000,
     maxOutput: 128000,
-    pricing: { input: 10, output: 50 },
+    pricing: { input: 8, output: 40 },
     capabilities: {
       thinking: true,
       imageInput: true,
@@ -330,6 +330,8 @@ export const MODEL_REGISTRY = {
     },
     thinkingDefault: true,
     visibleByDefault: true,
+    preferredDefault: true,
+
     aliases: [
       "claude-sonnet",
       "claude-5-6-sonnet",
@@ -355,7 +357,6 @@ export const MODEL_REGISTRY = {
     },
     thinkingDefault: true,
     visibleByDefault: true,
-    preferredDefault: true,
     aliases: [
       "claude haiku",
       "claude-haiku-5.5",
@@ -423,6 +424,8 @@ export const MODEL_REGISTRY = {
     thinkingDefault: true,
     thinkingOnly: true,
     visibleByDefault: true,
+    preferredDefault: true,
+
     aliases: ["gemini-helium", "gemini-4-helium"],
   },
   "gemini-3.5-flash-lite": {
