@@ -3,6 +3,7 @@
 **Updates**
 
 - New image generation models: **GPT Image 2.6** Flare & Sunburst. They replace GPT Image 2.5, 2, 1.5 and 1 mini (the older ones are being shut down by OpenAI). Price per token is the same as 2.5, but 2.6 uses more tokens in low and medium quality, so these images cost more. GPT Image 2.6 Flare is now used when the Google API key is missing.
+- New image generation model: **Nano Banana 3** (Google), now the default. It replaces Nano Banana 2, whose preview version has been shut down by Google. The image quality levels select its size: 1K, 2K or 4K. Nano Banana Pro now uses its stable version.
 - When a model is removed because a newer version replaces it, your settings (default models, favorites, order, LLM Council) now move automatically to the new version, e.g. from Claude Sonnet 5.5 to 5.6. Old model names in SmartBlocks also keep working.
 
 **Fixed**

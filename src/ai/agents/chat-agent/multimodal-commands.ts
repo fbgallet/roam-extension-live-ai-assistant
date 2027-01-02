@@ -35,6 +35,7 @@ import {
   getDefaultWebSearchModel,
   getModelByIdentifier,
   normalizeImageGenerationModel,
+  isGeminiImageModel,
 } from "../../modelRegistry";
 import {
   isModelVisible,
@@ -117,11 +118,7 @@ export async function handleImageGenerationCommand(
 
   // Check if this is a Gemini model that supports multi-turn editing
   // Note: OpenAI Images API doesn't support multi-turn conversation
-  const isNanoBanana =
-    imageModel === "gemini-2.5-flash-image" ||
-    imageModel === "gemini-3.1-flash-image-preview" ||
-    imageModel === "gemini-3.1-flash-lite-image" ||
-    imageModel === "gemini-3-pro-image-preview";
+  const isNanoBanana = isGeminiImageModel(imageModel);
 
   // Check if this is an explicit image generation command (not an edit in existing chat)
   const isExplicitImageGeneration =
@@ -262,9 +259,9 @@ export function isImageGenerationRequest(
   // Note: OpenAI Images API doesn't support multi-turn, only Gemini does
   // Only auto-route to image generation if imageEditionMode is still active
   if (chatSessionId && imageEditionMode) {
-    const hasGeminiChat =
-      imageGenerationChats.has(`${chatSessionId}_gemini-2.5-flash-image`) ||
-      imageGenerationChats.has(`${chatSessionId}_gemini-3-pro-image-preview`);
+    const hasGeminiChat = Array.from(imageGenerationChats.keys()).some((key) =>
+      String(key).startsWith(`${chatSessionId}_gemini`),
+    );
 
     if (hasGeminiChat) {
       return true;

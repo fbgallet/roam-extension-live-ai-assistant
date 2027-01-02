@@ -61,7 +61,7 @@ NB: Prices may have changed (generally decreased) since the last update of this 
 | Gemini 3.6 Flash          | $1.50                     | $7.50                      |
 | Gemini 3.1 Pro            | $2.00                     | $12.00                     |
 | Nano Banana 2 Lite\*\*\*  | text/image: $0.10         | $0.039 per image           |
-| Nano Banana 2\*\*\*       | text/image: $0.25         | $0.039 per image           |
+| Nano Banana 3\*\*\*       | text/image: $1.50         | $0.050 per image (2k)      |
 | Nano Banana\*\*\*         | text/image: $0.30         | $0.039 per image           |
 | Nano Banana Pro\*\*\*     | text: $2.00, image: $1.10 | $0.134 per image (1k/2k)   |
 
@@ -71,7 +71,8 @@ NB: Prices may have changed (generally decreased) since the last update of this 
 
 (\*\*\*) Google image generation models pricing:
 
-- **Nano Banana 2 (gemini-3.1-flash-image)**, **Nano Banana 2 Lite** and **Nano Banana (gemini-2.5-flash-image)**: charge per 1M input tokens (text or image), plus $0.039 per generated image. All of them support both image generation and editing.
+- **Nano Banana 3 (gemini-nano-banana-3)**: $1.50 per 1M input tokens (text or image), and $0.034 per generated image in 1k, $0.050 in 2k, $0.113 in 4k.
+- **Nano Banana 2 Lite** and **Nano Banana (gemini-2.5-flash-image)**: charge per 1M input tokens (text or image), plus $0.039 per generated image. Both support image generation and editing.
 - **Nano Banana Pro (gemini-3-pro-image)**: $2 per 1M text input tokens, $1.10 per 1M image input tokens, $12 per 1M text output tokens, and $0.134 per generated image in 1k or 2k resolution ($0.24 per image in 4k).
 
 For a complete and up-to-date comparison of pricing and performance, see https://artificialanalysis.ai/models#pricing

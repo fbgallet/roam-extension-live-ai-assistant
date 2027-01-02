@@ -989,7 +989,7 @@ export const ModelConfigDialog = ({
     );
 
     if (hasGoogle) {
-      return "gemini-3-pro-image-preview"; // Nano banana pro
+      return "Nano Banana 3";
     }
 
     // Check if OpenAI API is available
@@ -1250,7 +1250,7 @@ export const ModelConfigDialog = ({
               <Icon icon="media" size={12} />
               <span style={{ fontSize: "12px", color: "#5c7080" }}>
                 Image Gen:{" "}
-                {initialDefault || "gpt-image-2.6-flare or Nano Banana Pro"}
+                {initialDefault || "gpt-image-2.6-flare or Nano Banana 3"}
               </span>
             </div>
           )

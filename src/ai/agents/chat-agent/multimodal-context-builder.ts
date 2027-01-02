@@ -125,10 +125,8 @@ export function buildImageGenerationPrompt(
   // For Gemini: only add context on first turn (when no existing chat session for this model)
   // On subsequent turns, the images are already in the chat history
   // For OpenAI: always add context since it doesn't support multi-turn
-  const isGeminiFirstTurn = !chatSessionId || (
-    !imageGenerationChats.has(`${chatSessionId}_gemini-2.5-flash-image`) &&
-    !imageGenerationChats.has(`${chatSessionId}_gemini-3-pro-image-preview`)
-  );
+  const isGeminiFirstTurn = !chatSessionId ||
+    !imageGenerationChats.has(`${chatSessionId}_${imageModel}`);
 
   const shouldAddContext = isOpenAIImageModel || isGeminiFirstTurn;
 

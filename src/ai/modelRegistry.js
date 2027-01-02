@@ -21,6 +21,8 @@
  *     which is merely the default state of a toggle the user can flip.
  * - thinkingIdSuffix: For models with separate IDs for reasoning/non-reasoning (e.g., Grok)
  * - modelType: Special type like "image-generation"
+ * - imageSizes: Output sizes selectable on a Gemini image model (these models also
+ *     support Google Search grounding). Omit it if the size can't be chosen.
  * - preferredDefault: If true, this model is the provider's recommended replacement
  *     when the user's default model becomes unavailable (removed model, missing API
  *     key). Without it, the fallback is simply the cheapest available model of the
@@ -31,7 +33,8 @@
  *     over. Settings still pointing to them are moved to this model at load (see
  *     migrateReplacedModels()), and any other use of an old ID or name (SmartBlocks,
  *     API calls...) resolves to this model. The ID is enough: display names are
- *     matched too ("Claude Sonnet 5.5" = "claude-sonnet-5-5"). Ignored while the old
+ *     matched too ("Claude Sonnet 5.5" = "claude-sonnet-5-5"), unless the name is
+ *     unrelated to the ID (then list both). Ignored while the old
  *     model is still in the registry, or declared by the user as a custom model.
  */
 
@@ -75,11 +78,7 @@ export const MODEL_REGISTRY = {
     visibleByDefault: true,
     thinkingDefault: true,
     aliases: ["GPT 6.2 Sol", "GPT Sol", "gpt-sol-latest"],
-    replaces: [
-      "gpt-6.1-sol",
-      "gpt-6-sol",
-      "gpt-5.6-sol",
-    ],
+    replaces: ["gpt-6.1-sol", "gpt-6-sol", "gpt-5.6-sol"],
   },
   "gpt-6.1-terra": {
     id: "gpt-6.1-terra",
@@ -380,6 +379,7 @@ export const MODEL_REGISTRY = {
     thinkingOnly: true,
     visibleByDefault: true,
     aliases: ["gemini-4-carbon", "gemini-carbon"],
+    replaces: ["gemini-4-argon"],
   },
   "gemini-4-neon": {
     id: "gemini-4-neon",
@@ -444,19 +444,22 @@ export const MODEL_REGISTRY = {
   },
 
   // Google Image Generation Models
-  "gemini-3.1-flash-image-preview": {
-    id: "gemini-3.1-flash-image-preview",
-    name: "Nano Banana 2",
+  "gemini-nano-banana-3": {
+    id: "gemini-nano-banana-3",
+    name: "Nano Banana 3",
     provider: "Google",
-    pricing: { input: 0.25, inputImage: 0.25, output: 39 },
+    pricing: { input: 1.5, inputImage: 1.5, output: 30 },
     capabilities: {
       imageInput: true,
       imageOutput: true,
       editImage: true,
     },
     modelType: "image-generation",
+    imageSizes: ["1K", "2K", "4K"], // 8K exists too, not exposed
     visibleByDefault: true,
-    aliases: ["nano-banana-2"],
+    aliases: ["nano-banana-3"],
+    // The old name is not derived from its id, so it has to be listed too
+    replaces: ["gemini-3.1-flash-image", "Nano Banana 2"],
   },
 
   "gemini-3.1-flash-lite-image": {
@@ -489,8 +492,8 @@ export const MODEL_REGISTRY = {
     aliases: [],
   },
 
-  "gemini-3-pro-image-preview": {
-    id: "gemini-3-pro-image-preview",
+  "gemini-3-pro-image": {
+    id: "gemini-3-pro-image",
     name: "Nano Banana Pro",
     provider: "Google",
     pricing: {
@@ -507,8 +510,10 @@ export const MODEL_REGISTRY = {
       editImage: true,
     },
     modelType: "image-generation",
+    imageSizes: ["1K", "2K", "4K"],
     visibleByDefault: true,
     aliases: [],
+    replaces: ["gemini-3-pro-image-preview"],
   },
 
   // "imagen-4.0-generate-001": {
@@ -1319,6 +1324,16 @@ export function getImageGenerationModels() {
 export function normalizeImageGenerationModel(identifier) {
   const entry = getModelByIdentifier(identifier);
   return entry?.capabilities?.imageOutput ? entry.id : identifier;
+}
+
+/**
+ * Gemini image models ("Nano Banana"): generateContent API, multi-turn editing
+ */
+export function isGeminiImageModel(identifier) {
+  const entry = getModelByIdentifier(identifier);
+  return (
+    entry?.provider === "Google" && entry.capabilities?.imageOutput === true
+  );
 }
 
 /**

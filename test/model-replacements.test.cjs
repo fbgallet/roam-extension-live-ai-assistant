@@ -53,7 +53,12 @@ test("an old id is enough to resolve the old id and display name", () => {
     ["GPT 6.1 Sol", "GPT 6.2 Sol"],
     ["DeepSeek-V4 Flash", "DeepSeek-V4 Flash 1214"],
     ["GPT Image 2.5 Sunburst", "GPT Image 2.6 Sunburst"],
+    ["gemini-3.1-flash-image-preview", "Nano Banana 3"],
+    ["Nano Banana 2", "Nano Banana 3"],
+    ["gemini-3-pro-image-preview", "Nano Banana Pro"],
     // still in the registry: untouched
+    ["Nano Banana 2 Lite", "Nano Banana 2 Lite"],
+    ["Nano Banana", "Nano Banana"],
     ["claude-opus-4-6", "Claude Opus 4.6"],
   ])
     assert.equal(getModelByIdentifier(old)?.name, name, old);
@@ -119,7 +124,7 @@ test("all saved settings move to the new models, once", async () => {
 test("current models, custom models and empty settings are left alone", async () => {
   const custom = harness({
     defaultModel: "claude-sonnet-5-5",
-    defaultImageModel: "gemini-3-pro-image-preview",
+    defaultImageModel: "gemini-3-pro-image",
     modelConfig: {
       version: 2,
       defaultImageModel: "Nano Banana Pro",

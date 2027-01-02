@@ -46,17 +46,22 @@ export function extractGeminiImageUsage(result) {
  * Calculate cost for Gemini image generation
  *
  * Pricing structure:
- * - gemini-3-pro-image-preview:
+ * - gemini-3-pro-image:
  *   - Input: $2.00/1M tokens (text/image)
  *   - Input image: $0.0011 per image
  *   - Output text/thinking: $12.00/1M tokens
  *   - Output images: $0.134 per 1K/2K image, $0.24 per 4K image
  *
+ * - gemini-nano-banana-3:
+ *   - Input: $1.50/1M tokens (text/image)
+ *   - Output text/thinking: $7.50/1M tokens
+ *   - Output images: $0.0336 (1K), $0.0504 (2K), $0.113 (4K)
+ *
  * - gemini-2.5-flash-image:
  *   - Input: $0.30/1M tokens (text/image)
  *   - Output: $0.039 per image
  *
- * @param model - Model ID (gemini-3-pro-image-preview or gemini-2.5-flash-image)
+ * @param model - Model ID (gemini-3-pro-image or gemini-2.5-flash-image)
  * @param usage - Token usage object from extractGeminiImageUsage
  * @param imageSize - Image size (1K, 2K, 4K) - only relevant for gemini-3-pro
  * @param hasInputImage - Whether the request included an input image
@@ -68,13 +73,13 @@ export function calculateGeminiImageCost(
   imageSize = "2K",
   hasInputImage = false
 ) {
-  const isPro = model === "gemini-3-pro-image-preview";
+  const isPro = model === "gemini-3-pro-image";
 
   let inputCost = 0;
   let outputCost = 0;
 
   if (isPro) {
-    // gemini-3-pro-image-preview pricing
+    // gemini-3-pro-image pricing
     // Input text tokens: $2.00 per 1M tokens
     inputCost += (usage.input_tokens / 1000000) * 2.0;
 
@@ -96,6 +101,10 @@ export function calculateGeminiImageCost(
       // 1K or 2K
       outputCost += 0.134;
     }
+  } else if (model === "gemini-nano-banana-3") {
+    inputCost += (usage.input_tokens / 1000000) * 1.5;
+    outputCost += ((usage.thoughts_tokens || 0) / 1000000) * 7.5;
+    outputCost += { "1K": 0.0336, "4K": 0.113 }[imageSize] || 0.0504;
   } else {
     // gemini-2.5-flash-image pricing
     // Input: $0.30 per 1M tokens
@@ -125,7 +134,7 @@ export function calculateGeminiImageCost(
  * @returns Formatted string for display
  */
 export function formatImageTokenUsage(usage, model) {
-  const isPro = model === "gemini-3-pro-image-preview";
+  const isPro = model === "gemini-3-pro-image";
 
   if (isPro && usage.thoughts_tokens > 0) {
     return `${usage.input_tokens} → ${usage.output_tokens} (${usage.thoughts_tokens} thinking)`;

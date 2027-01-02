@@ -497,12 +497,12 @@ const assistant = async (state: typeof ChatAgentState.State) => {
 
     // Check if the stored model supports editing
     if (editModel && !hasCapability(editModel, "editImage")) {
-      editModel = "gemini-3-pro-image-preview"; // Fallback to Nano Banana Pro
+      editModel = "gemini-3-pro-image"; // Fallback to Nano Banana Pro
     }
 
     // If no model stored, use Nano Banana Pro
     if (!editModel) {
-      editModel = "gemini-3-pro-image-preview";
+      editModel = "gemini-3-pro-image";
     }
 
     // For non-Gemini models, prepend last image as markdown so imageGeneration() picks it up

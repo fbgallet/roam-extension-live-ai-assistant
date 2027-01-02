@@ -24,6 +24,7 @@ import {
   getModelByIdentifier,
   DEFAULT_OPENAI_IMAGE_MODEL,
   normalizeImageGenerationModel,
+  isGeminiImageModel,
 } from "./modelRegistry";
 import { getModelConfig } from "../utils/modelConfigHelpers";
 import { toFile } from "openai";
@@ -647,7 +648,7 @@ function parseNanoBananaParams(prompt) {
   }
 
   // Extract imageSize (1K|2K|4K) - case insensitive match but store as uppercase
-  const imageSizeRegex = /\b([1-4])k\b/i;
+  const imageSizeRegex = /\b([124])k\b/i;
   const imageSizeMatch = prompt.match(imageSizeRegex);
   if (imageSizeMatch) {
     config.imageSize = imageSizeMatch[1] + "K"; // Always uppercase K
@@ -917,11 +918,7 @@ export async function imageGeneration(
 
   // Check if selected model requires Google API and fallback if not available
   const requiresGoogle =
-    model === "gemini-2.5-flash-image" ||
-    model === "gemini-3.1-flash-image-preview" ||
-    model === "gemini-3.1-flash-lite-image" ||
-    model === "gemini-3-pro-image-preview" ||
-    model.includes("imagen-4.0");
+    isGeminiImageModel(model) || model.includes("imagen-4.0");
 
   if (requiresGoogle && !googleLibrary?.apiKey) {
     const warningMessage = `Google API key required for ${model}. Falling back to ${DEFAULT_OPENAI_IMAGE_MODEL}.`;
@@ -972,28 +969,22 @@ export async function imageGeneration(
     model === "imagen-4.0-generate-001" ||
     model === "imagen-4.0-ultra-generate-001" ||
     model === "imagen-4.0-fast-generate-001" ||
-    model === "gemini-2.5-flash-image" ||
-    model === "gemini-3-pro-image-preview" ||
     (model && model.includes("gemini"));
 
   // Select appropriate model based on quality if model includes "gemini" but isn't specific
   if (
     isGoogleImagen &&
     model.includes("gemini") &&
-    model !== "gemini-2.5-flash-image" &&
-    model !== "gemini-3.1-flash-image-preview" &&
-    model !== "gemini-3.1-flash-lite-image" &&
-    model !== "gemini-3-pro-image-preview"
+    !isGeminiImageModel(model)
   ) {
-    // Default to gemini-2.5-flash-image (nano banana)
-    model = "gemini-2.5-flash-image";
+    model = "gemini-nano-banana-3";
   } else if (
     isGoogleImagen &&
     !model.includes("gemini") &&
     !model.includes("imagen")
   ) {
     // If it's determined as Google but not specific, use default
-    model = "gemini-2.5-flash-image";
+    model = "gemini-nano-banana-3";
   }
 
   // For Imagen-specific models, adjust based on quality
@@ -1008,13 +999,10 @@ export async function imageGeneration(
     }
   }
 
-  const isNanoBanana =
-    model === "gemini-2.5-flash-image" ||
-    model === "gemini-3.1-flash-image-preview" ||
-    model === "gemini-3.1-flash-lite-image" ||
-    model === "gemini-3-pro-image-preview";
+  const isNanoBanana = isGeminiImageModel(model);
 
-  const isNanoBananaPro = model === "gemini-3-pro-image-preview";
+  // Models whose output size can be chosen (they also support Google Search)
+  const hasImageSizes = !!getModelByIdentifier(model)?.imageSizes;
 
   const isGrokImagine = model === "grok-imagine-image";
 
@@ -1072,8 +1060,8 @@ export async function imageGeneration(
         // Ensure the model generates an image by adding explicit instruction
         const enhancedPrompt = `${processedPrompt}\n\nIMPORTANT: You must generate an image based on the description and input image(s) above. Do not provide text-only responses.`;
 
-        // Apply quality fallback for imageSize if not parsed (pro model only)
-        if (isNanoBananaPro && !nanoBananaConfig.imageSize) {
+        // Apply quality fallback for imageSize if not parsed (if the model supports it)
+        if (hasImageSizes && !nanoBananaConfig.imageSize) {
           if (quality === "high") {
             nanoBananaConfig.imageSize = "4K";
           } else if (quality === "low") {
@@ -1112,20 +1100,20 @@ export async function imageGeneration(
         };
         if (
           nanoBananaConfig.aspectRatio ||
-          (isNanoBananaPro && nanoBananaConfig.imageSize)
+          (hasImageSizes && nanoBananaConfig.imageSize)
         ) {
           generateConfig.imageConfig = {};
           if (nanoBananaConfig.aspectRatio) {
             generateConfig.imageConfig.aspectRatio =
               nanoBananaConfig.aspectRatio;
           }
-          // imageSize only for pro model
-          if (isNanoBananaPro && nanoBananaConfig.imageSize) {
+          // imageSize only if the model supports it
+          if (hasImageSizes && nanoBananaConfig.imageSize) {
             generateConfig.imageConfig.imageSize = nanoBananaConfig.imageSize;
           }
         }
-        // googleSearch only for pro model
-        if (isNanoBananaPro && nanoBananaConfig.googleSearch) {
+        // googleSearch: same models
+        if (hasImageSizes && nanoBananaConfig.googleSearch) {
           generateConfig.tools = [{ googleSearch: {} }];
         }
 
@@ -1208,8 +1196,8 @@ export async function imageGeneration(
           // Ensure the model generates an image by adding explicit instruction
           const enhancedPrompt = `${processedPrompt}\n\nIMPORTANT: You must generate an image based on the description above. Do not provide text-only responses.`;
 
-          // Apply quality fallback for imageSize if not parsed (pro model only)
-          if (isNanoBananaPro && !nanoBananaConfig.imageSize) {
+          // Apply quality fallback for imageSize if not parsed (if the model supports it)
+          if (hasImageSizes && !nanoBananaConfig.imageSize) {
             if (quality === "high") {
               nanoBananaConfig.imageSize = "4K";
             } else if (quality === "low") {
@@ -1226,20 +1214,20 @@ export async function imageGeneration(
           };
           if (
             nanoBananaConfig.aspectRatio ||
-            (isNanoBananaPro && nanoBananaConfig.imageSize)
+            (hasImageSizes && nanoBananaConfig.imageSize)
           ) {
             generateConfig.imageConfig = {};
             if (nanoBananaConfig.aspectRatio) {
               generateConfig.imageConfig.aspectRatio =
                 nanoBananaConfig.aspectRatio;
             }
-            // imageSize only for pro model
-            if (isNanoBananaPro && nanoBananaConfig.imageSize) {
+            // imageSize only if the model supports it
+            if (hasImageSizes && nanoBananaConfig.imageSize) {
               generateConfig.imageConfig.imageSize = nanoBananaConfig.imageSize;
             }
           }
-          // googleSearch only for pro model
-          if (isNanoBananaPro && nanoBananaConfig.googleSearch) {
+          // googleSearch: same models
+          if (hasImageSizes && nanoBananaConfig.googleSearch) {
             generateConfig.tools = [{ googleSearch: {} }];
           }
 
