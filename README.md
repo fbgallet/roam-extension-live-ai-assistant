@@ -18,11 +18,11 @@ Please report any issue [here](https://github.com/fbgallet/roam-extension-live-a
 
 ---
 
-### New in v.39 (November, 2026)
+### New in v.40 (January, 2027)
 
-- Performance fix: some CSS rules (`:has()`) could slow down all of Roam.
-- Icon colors follow the theme (better compatibility with themes like Live Theme).
-- Fixes for the **inline chat auto mode**: focus on the Daily Notes log page, `Space` that sometimes didn't trigger the AI response.
+- New **image generation** models: **Nano Banana 3** (Google, new default) and **GPT Image 2.6** Flare & Sunburst (OpenAI). They replace older models shut down, or about to be, by their providers.
+- New models: GPT 6.3 Astra, 6.2 Sol & 6.1 Terra, Claude Fable 5.2, Opus 5.6 & Sonnet 5.6, Gemini 4 Carbon & Neon, Gemini Helium.
+- When a model is replaced by a newer version, your settings (default models, favorites...) now **move automatically** to the new one.
 
 ### Major updates in v.38, 34 & 33 (July & August, 2026)
 

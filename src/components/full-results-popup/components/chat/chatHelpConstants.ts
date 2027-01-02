@@ -56,7 +56,7 @@ Become a [Github sponsor](https://github.com/sponsors/fbgallet), [buy me a coffe
 
 export const LIVE_AI_HELP_RESPONSE = `### Live AI - Quick Overview
 
-**Live AI** v.39 (November 2026) brings powerful multimodal LLMs directly into Roam Research!
+**Live AI** v.40 (January 2027) brings powerful multimodal LLMs directly into Roam Research!
 
 #### **Main Features:**
 - ⚡️ **Ask AI**: instant AI request from your Roam blocks: focused or selected blocks are the prompt.
@@ -86,11 +86,20 @@ All OpenAI, Anthropic, Google, xAI (Grok) or DeepSeek models via their official 
 Become a [Github sponsor](https://github.com/sponsors/fbgallet), [buy me a coffee](https://buymeacoffee.com/fbgallet) or follow @fbgallet on [X](https://x.com/fbgallet), on [Bluesky](https://bsky.app/profile/fbgallet.bsky.social) or on [Mastodon](https://mastodon.social/@fbgallet)`;
 
 // Update this version each time you update WHATS_NEW_RESPONSE content
-export const WHATS_NEW_VERSION = "39";
+export const WHATS_NEW_VERSION = "40";
 
-export const WHATS_NEW_RESPONSE = `### What's New in Live AI v.39 (November 2026) 🎉
+export const WHATS_NEW_RESPONSE = `### What's New in Live AI v.40 (January 2027) 🎉
 
-#### 🛠️ **Fixes**
+#### 🌁 **Image generation**
+- **Nano Banana 3** (Google) is the new default model, in 1K, 2K or 4K depending on the chosen quality
+- **GPT Image 2.6** Flare & Sunburst (OpenAI) replace all older GPT Image models
+- Fixed: image editing with OpenAI models
+
+#### 🤖 **New models**
+- GPT 6.3 Astra, 6.2 Sol & 6.1 Terra, Claude Fable 5.2, Opus 5.6 & Sonnet 5.6, Gemini 4 Carbon & Neon, Gemini Helium
+- When a model is replaced by a newer version, your settings (default models, favorites, Council...) now **move automatically** to the new one
+
+#### In v.39: **Fixes**
 - **Performance**: some CSS rules could slow down all of Roam
 - Icon colors follow the theme (better compatibility with themes like Live Theme)
 - Inline chat auto mode: your next turn is now focused on the Daily Notes log page too
@@ -147,7 +156,7 @@ export const CHAT_TIPS = [
   "**Edit messages**: You can edit any previous message in the chat by clicking on it. The message is rendered as a Roam block for easy editing.",
   "**Skills with Records**: Skills can now write output directly to your graph using Records — define a target page or block, and the agent will create or update content there. Use relative dates like \\`[[today]]\\` or \\`[[last week]]\\` for dynamic targets ([doc](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/liveai-skills.md))",
   "**Skills via SmartBlocks**: Trigger specific skills from SmartBlocks with \\`<%LIVEAIGEN:prompt,context,{chat:skill:skill_name}%>\\` — great for automated workflows and repeatable processes!",
-  "**Edit images**: Once you generate an image, you can choose to switch to Edit image mode (available with Gemini, GPT 1.5 Image & Grok Imagine): any further prompt will be used to apply modification to the previously generated image! Use /exit-edit to come back to conversation mode.",
+  "**Edit images**: Once you generate an image, you can choose to switch to Edit image mode (available with Nano Banana, GPT Image 2.6 & Grok Imagine): any further prompt will be used to apply modification to the previously generated image! Use /exit-edit to come back to conversation mode.",
   "**Council mode**: Switch to /council mode to have multiple LLMs deliberate together on your question — with three sub-modes: Iterative Refinement (generate→critique→improve), Parallel Competition (independent answers merged) or Debate (2-6 participants take turns in a live dialogue, each with their own role or persona).",
   "**Run SmartBlocks from chat**: Ask the agent to run any SmartBlock workflow — e.g., 'run Sb Daily on today's page'. It supports relative dates (today, tomorrow...) and verifies the SmartBlock exists before running.",
   "**Vector search**: Enable the vector_search tool to search your Roam graph and uploaded files by meaning, not just keywords. Choose a free local provider (all in your browser) or OpenAI's vector store for uploaded documents.",

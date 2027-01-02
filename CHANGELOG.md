@@ -1,7 +1,8 @@
-### v.39 (November, 2026)
+### v.40 (January, 2027)
 
 **Updates**
 
+- New models support: GPT 6.3 Astra, GPT 6.2 Sol, GPT 6.1 Terra, Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Gemini 4 Carbon, Gemini 4 Neon, Gemini Helium. They replace the previous versions.
 - New image generation models: **GPT Image 2.6** Flare & Sunburst. They replace GPT Image 2.5, 2, 1.5 and 1 mini (the older ones are being shut down by OpenAI). Price per token is the same as 2.5, but 2.6 uses more tokens in low and medium quality, so these images cost more. GPT Image 2.6 Flare is now used when the Google API key is missing.
 - New image generation model: **Nano Banana 3** (Google), now the default. It replaces Nano Banana 2, whose preview version has been shut down by Google. The image quality levels select its size: 1K, 2K or 4K. Nano Banana Pro now uses its stable version.
 - When a model is removed because a newer version replaces it, your settings (default models, favorites, order, LLM Council) now move automatically to the new version, e.g. from Claude Sonnet 5.5 to 5.6. Old model names in SmartBlocks also keep working.
@@ -10,6 +11,11 @@
 
 - When the default model was no longer available, Live AI could switch to an OpenAI model instead of the recommended model of the same provider.
 - Image editing with OpenAI models: source images and masks are now correctly sent.
+
+### v.39 (November, 2026)
+
+**Fixed**
+
 - Performance: CSS rules relying on `:has()` on large parts of the page (blocks, main view) could slow down all of Roam; they have been replaced by lighter selectors.
 - Icon colors of the Live AI buttons (left sidebar and topbar) now follow the theme colors, for better compatibility with themes like Live Theme.
 - Inline chat auto mode:
