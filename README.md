@@ -1,20 +1,20 @@
 # Live AI
 
-**AI Assistant tailor-made for Roam: the power of all the latest LLMs instantly accessible in Roam. Interact with your favorite AI directly in Roam blocks, making the most of Roam’s interface to truly extend your thinking rather than just read answers! Or discover a new way to interact with your graph in the agentic Chat interface. No usage limits, pay only for what you use (probably just a few dozen cents per month) or rely on free local models through Ollama or OpenAI compatible servers.**
+**AI integrated throughout Roam, not just in a chat.** Live AI brings the major LLMs to where you already write and think, with new options in Roam's native menus and buttons right where you need them:
 
-**Leverage Roam's features to write simple, structured or dynamic prompts, chat with any given part of your graph (your latest DNPs over a given period, sidebar content, linked references, queries, images, .pdf, etc.) and get directly structured responses, which can include tables, images, queries, Mermaid diagrams, code... Dictate, translate, transform, enrich or create structured content very easily thanks to a large set of built-in prompts, your own custom prompts or automated workflow with Skills relying on any defined and living set of instructions and resources!**
+- **Voice transcription**: dictate into any block and see your words appear as you speak, or transcribe a recording
+- **In table menus**: fill empty cells, generate or update whole rows and columns
+- **Above linked references and next to queries**: a button to chat with their content
+- **On your images**: generate, edit or analyze them, or extract their text
+- **In any block or selection**: write your own prompt and get a structured answer right below it, or apply one of around fifty built-in prompts (translate, summarize, rephrase...) or your own custom prompts
 
-**Ask your entire graph any question with Ask Your Graph agent or unlock the full power of advanced Roam queries using simple natural language queries with query agents, explore, filter and chat with the results by a simple click!**
+**And when you do want to chat**, the Chat panel makes it extremely easy to target exactly the context you need: drag and drop some blocks, or pick the current page, the sidebar, linked references or the results of a query. You choose which tools the AI can use (search or edit your notes, run Skills or SmartBlocks...), and you can also search the web, take a quiz on your notes, or let several LLMs debate and refine each other's answers.
+
+Use the model of your choice with your own API key: no subscription, you pay only for what you use (probably just a few dozen cents per month). Or run free local models through Ollama or any OpenAI compatible server.
+
+**Already using Roam's built-in AI chat?** Live AI works alongside it, bringing AI to the rest of Roam's interface, with the model you want for each request.
 
 ![Top demo Live AI Ask your graph in chat](https://github.com/user-attachments/assets/77129426-5cfe-4d0b-b6a3-df2db343baa8)
-
-## If you want to support my work
-
-If you want to encourage me to develop further and enhance Live AI extension, you can [buy me a coffee ☕ here](https://buymeacoffee.com/fbgallet) or [sponsor me on Github](https://github.com/sponsors/fbgallet). Thanks in advance for your support! 🙏
-
-For any question or suggestion, DM me on **X/Twitter** and follow me to be informed of updates and new extensions : [@fbgallet](https://x.com/fbgallet), or on Bluesky: [@fbgallet.bsky.social](https://bsky.app/profile/fbgallet.bsky.social)
-
-Please report any issue [here](https://github.com/fbgallet/roam-extension-live-ai-assistant/issues).
 
 ---
 
@@ -504,3 +504,11 @@ With Live AI, you generally have control over what you decide to send or not to 
 1. [Get API Keys](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#get-api-keys)
 2. [Models pricing](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#main-models-pricing-per-million-tokens)
 3. [Ollama to run local models](https://github.com/fbgallet/roam-extension-live-ai-assistant/blob/main/docs/api-keys-and-pricing.md#using-ollama-to-run-local-models)
+
+## If you want to support my work
+
+If you want to encourage me to develop further and enhance Live AI extension, you can [buy me a coffee ☕ here](https://buymeacoffee.com/fbgallet) or [sponsor me on Github](https://github.com/sponsors/fbgallet). Thanks in advance for your support! 🙏
+
+For any question or suggestion, DM me on **X/Twitter** and follow me to be informed of updates and new extensions : [@fbgallet](https://x.com/fbgallet), or on Bluesky: [@fbgallet.bsky.social](https://bsky.app/profile/fbgallet.bsky.social)
+
+Please report any issue [here](https://github.com/fbgallet/roam-extension-live-ai-assistant/issues).
